@@ -163,6 +163,15 @@ def get_rag_chain_engine_v2():
             return None
     return None
 
+@st.cache_resource(show_spinner="Loading Multi-Tool RAG Agent...")
+def get_medical_agent():
+    if create_medical_agent:
+        try:
+            return create_medical_agent()
+        except Exception as e:
+            print(f"Agent init error: {e}")
+            return None
+    return None
 chain = get_rag_chain_engine_v2()
 
 # --- TAB 1: DEMO ---
