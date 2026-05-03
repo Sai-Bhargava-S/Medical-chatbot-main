@@ -488,7 +488,28 @@ if "pending_query" in st.session_state:
     })
 
     st.session_state.total_questions += 1
+#handle agent vs chain response
+if use_agent:
+    agent = get_medical_agent()
+    if agent:
+        with st.status("Agent thinking...", expanded=True):
+            try:
+                res = agent.invoke({"input": prompt})
+                answer = res["output"]
 
+                # Show which tools were used
+                steps = res.get("intermediate_steps", [])
+                if steps:
+                    tools_used = [step[0].tool for step in steps]
+                    st.caption(f"Tools used: {', '.join(set(tools_used))}")
+
+                st.session_state.messages.append({
+                    "role": "assistant", "content": answer
+                })
+                st.rerun()
+            except Exception as e:
+                st.error(f"Agent error: {e}")
+else:
     if chain:
         with st.status("🧠 AI Medical Analysis...", expanded=True):
 
