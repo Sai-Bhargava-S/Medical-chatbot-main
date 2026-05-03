@@ -1,4 +1,10 @@
 # streamlit run Medical_Chatbot_streamlit_app.py
+# Add this import near the top
+try:
+    from app.components.agent import create_medical_agent
+except ImportError as e:
+    create_medical_agent = None
+    print(f"Agent import error: {e}")
 
 from datetime import datetime
 import streamlit as st
