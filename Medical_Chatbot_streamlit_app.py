@@ -105,7 +105,13 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
-
+with st.sidebar:
+    st.markdown("### Mode")
+    use_agent = st.toggle(
+        "Multi-Tool Agent",
+        value=False,
+        help="Uses FAISS + Web + Drug DB together"
+    )
 
 # ... [ Sidebar & Header identical] ...
 with st.sidebar:
